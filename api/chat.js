@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'API key is not configured.' });
   }
 
-  const { messages = [], model = 'burger' } = req.body || {};
+  const { messages = [], model = 'nex_default' } = req.body || {};
   const models = {
     nex_default: process.env.NEX_DEFAULT_MODEL || 'openrouter/auto',
     nex_fox: process.env.NEX_FOX_MODEL || 'openrouter/auto',
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
       'X-Title': 'Nex'
     },
     body: JSON.stringify({
-      model: models[model] || models.burger,
+    model: models[model] || models.nex_default,
       messages: messages.slice(-30),
       max_tokens: 1200
     })
